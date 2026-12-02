@@ -251,8 +251,8 @@ ul { list-style: none; }
   .nav-links a { display: block; padding: 17px 0; font-size: 1rem; }
   .nav-links .nav-mobile-actions { border-bottom: none; }
   .nav-mobile-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .nav-links .nav-mobile-actions { border: none; margin-top: 0; padding-top: 0; }
-.no-border-bottom { border-bottom: none; }
+  .nav-links .nav-mobile-actions { border: none; border-bottom: none; margin-top: 0; padding-top: 0; }
+.nav-links .no-border-bottom { border-bottom: none; }
   .nav-mobile-actions .btn { display: flex; width: 100%; justify-content: center; align-items: center; gap: 9px; padding: 15px 20px; font-size: 1rem; }
   .nav-links .btn-primary { color: #061316; }
   .nav-links .nav-mobile-langs { border-bottom: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
@@ -261,6 +261,7 @@ ul { list-style: none; }
   .nav-links .lang-list li + li { border-top: 1px solid var(--border); }
   .nav-links .lang-list button { width: 100%; text-align: left; padding: 12px 16px; background: transparent; color: var(--text); font-size: .95rem; border: 0; border-radius: 8px; cursor: pointer; }
   .nav-links .lang-list button:hover { background: rgba(77,217,232,.08); color: var(--accent); }
+.nav-links .lang-list li { border-bottom: none; }
   .hero { padding-top: 135px; }
   .hero-container, .beta-container { grid-template-columns: 1fr; }
   .beta-content { text-align: center; display: flex; flex-direction: column; align-items: center; }

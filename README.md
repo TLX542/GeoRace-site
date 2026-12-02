@@ -119,23 +119,21 @@ Spam protection: rate limiting, strict validation, and a hidden honeypot field (
 
 If ngrok restarts with a new subdomain, update `NGROK_BACKEND_URL` in Vercel and redeploy.
 
-## Privacy (GDPR)
+## Privacy
 
-You are collecting personal data (email addresses) from people in the EU. Before launching, publish a privacy notice that covers:
+GeoRace lets you sign up to receive news about GeoRace and updates on beta access. When you subscribe, we only ask for your email address.
 
-- **What you collect:** email address only
-- **Why:** to send news about GeoRace and beta access information
-- **Legal basis:** consent (the user actively subscribes)
-- **How long you keep it:** until the user unsubscribes or asks for deletion
-- **Who receives it:** only you (GeoRace) and the email delivery service (Google Apps Script / Gmail)
-- **No third-party sharing or selling of data**
-- **How to ask for removal:** email `georaceeip@gmail.com` or use the unsubscribe link in any welcome email
+**What we collect**
+Your email address. That's the only personal information we collect.
 
-To honour deletion requests:
+**Why we collect it**
+To send you news about GeoRace and let you know when beta access opens. We only send emails related to GeoRace.
 
-```bash
-cd backend
-npm run subscribers -- remove someone@example.com
-```
+**How long we keep it**
+We keep your email address until you ask us to delete it. You can unsubscribe at any time.
 
-Subscribers can also unsubscribe at any time by replying to the welcome email or emailing `georaceeip@gmail.com` directly.
+**Who receives it**
+Your email address is used only by GeoRace to send you updates. It is not shared with or sold to any third parties.
+
+**Your rights**
+You can ask to see, update, or delete your email address at any time. To unsubscribe or request deletion, email [georaceeip@gmail.com](mailto:georaceeip@gmail.com) or use the unsubscribe link at the bottom of any welcome email you receive.

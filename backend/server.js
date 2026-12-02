@@ -126,10 +126,6 @@ app.use(
   })
 );
 
-// ---- Static files: only the page and its assets (never server.js, .env or data/) ----
-app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "index.html")));
-app.use("/assets", express.static(path.join(__dirname, "assets"), { maxAge: "1h" }));
-
 // ---- Sign-up ----
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

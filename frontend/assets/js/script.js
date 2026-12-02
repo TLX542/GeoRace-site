@@ -130,8 +130,8 @@ const TRANSLATIONS = {
       labelEmail: "Your email address",
       placeholderEmail: "firstname@example.com",
       hpLabel: "Do not fill this field",
-      submit: "Sign up for the beta <span aria-hidden=\"true\">→</span>",
-      note: 'Your email address is only used to send you beta opening information. You can unsubscribe at any time by emailing <a id="form-unsubscribe" class="form-link" aria-label="Unsubscribe from the GeoRace beta waitlist by email">georaceeip@gmail.com</a> — a pre-filled unsubscribe message is ready to send.',
+      submit: "Get news about GeoRace <span aria-hidden=\"true\">→</span>",
+      note: 'Your email address is only used to send you news about GeoRace and future beta plans. You can unsubscribe at any time by emailing <a id="form-unsubscribe" class="form-link" aria-label="Unsubscribe from GeoRace news by email">georaceeip@gmail.com</a>. A pre-filled unsubscribe message is ready to send. The welcome email may land in your spam folder, mark it as not spam so you don\'t miss it.',
     },
     faq: {
       kicker: "Frequently asked questions",
@@ -278,8 +278,8 @@ const TRANSLATIONS = {
       labelEmail: "Ton adresse e-mail",
       placeholderEmail: "prenom@exemple.com",
       hpLabel: "Ne pas remplir ce champ",
-      submit: "M'inscrire à la bêta <span aria-hidden=\"true\">→</span>",
-      note: "Ton adresse e-mail est uniquement utilisée pour t'informer de l'ouverture de la bêta. Tu peux te désinscrire à tout moment en écrivant à <a id=\"form-unsubscribe\" class=\"form-link\" aria-label=\"Se désinscrire de la liste d'attente de la bêta GeoRace par e-mail\">georaceeip@gmail.com</a> — un message pré-rempli est prêt à être envoyé.",
+      submit: "Recevoir les nouvelles de GeoRace <span aria-hidden=\"true\">→</span>",
+      note: "Ton adresse e-mail est uniquement utilisée pour t'envoyer des nouvelles de GeoRace et des informations sur les futurs plans bêta. Tu peux te désinscrire à tout moment en écrivant à <a id=\"form-unsubscribe\" class=\"form-link\" aria-label=\"Se désinscrire des nouvelles de GeoRace par e-mail\">georaceeip@gmail.com</a>. Un message pré-rempli est prêt à être envoyé. L'email de bienvenue peut arriver dans vos spams - pensez à le marquer comme non indésirable pour ne pas le rater.",
     },
     faq: {
       kicker: "Questions fréquentes",
@@ -312,13 +312,13 @@ const TRANSLATIONS = {
 
 const FORM_MESSAGES = {
   en: {
-    success: "You're in! We'll let you know when the beta opens.",
+    success: "You're in! You'll receive news about GeoRace and future beta plans. Check your spam folder if you don't see the welcome email, mark it as not spam so you don't miss it.",
     invalid_email: "This email address doesn't look valid.",
     rate_limited: "Too many attempts. Try again in a few minutes.",
     generic: "An error occurred. Try again in a moment.",
   },
   fr: {
-    success: "C'est noté ! On te prévient dès l'ouverture de la bêta.",
+    success: "C'est noté ! Vous recevrez des nouvelles de GeoRace et des informations sur les futurs plans bêta. Pensez à regarder dans vos spams si vous ne recevez pas l'email de bienvenue, marquez-le comme non indésirable pour ne pas le rater.",
     invalid_email: "Cette adresse e-mail ne semble pas valide.",
     rate_limited: "Trop de tentatives. Réessaie dans quelques minutes.",
     generic: "Une erreur est survenue. Réessaie dans un instant.",

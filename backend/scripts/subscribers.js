@@ -3,7 +3,7 @@
 //   npm run subscribers -- list
 //   npm run subscribers -- csv > subscribers.csv
 //   npm run subscribers -- remove someone@example.com
-import { listSubscribers, countSubscribers, removeSubscriber, toCsv } from "./db.js";
+import { listSubscribers, countSubscribers, removeSubscriber, toCsv } from "../db.js";
 
 const [cmd, arg] = process.argv.slice(2);
 

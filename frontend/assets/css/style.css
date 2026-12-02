@@ -88,10 +88,10 @@ ul { list-style: none; }
 .lang-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--muted); background: rgba(255,255,255,.025); font-size: .82rem; font-weight: 600; cursor: pointer; transition: var(--ease); }
 .lang-btn:hover { color: var(--accent); border-color: rgba(77,217,232,.55); background: var(--accent-soft); }
 .lang-arrow { font-size: .6rem; }
-.lang-list { position: absolute; top: calc(100% + 6px); right: 0; min-width: 130px; padding: 6px 0; border: 1px solid var(--border-strong); border-radius: 10px; background: #0c1114; box-shadow: -15px 15px 40px rgba(0,0,0,.4); z-index: 100; }
+.lang-list { position: absolute; top: calc(100% + 6px); right: 0; min-width: 140px; padding: 4px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface-raised); box-shadow: var(--shadow); z-index: 100; }
 .lang-list[hidden] { display: none; }
 .lang-list li + li { border-top: 1px solid var(--border); }
-.lang-list button { display: block; width: 100%; padding: 9px 16px; color: var(--muted); background: transparent; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; transition: color var(--ease), background var(--ease); }
+.lang-list button { display: block; width: 100%; padding: 8px 14px; color: var(--muted); background: transparent; border: 0; border-radius: 8px; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; transition: color var(--ease), background var(--ease); }
 .lang-list button:hover { color: var(--accent); background: var(--surface-hover); }
 
 
@@ -251,7 +251,7 @@ ul { list-style: none; }
   .nav-links a { display: block; padding: 17px 0; font-size: 1rem; }
   .nav-links .nav-mobile-actions { border-bottom: none; }
   .nav-mobile-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .nav-links .nav-mobile-actions { border-top: none; margin-top: 0; padding-top: 0; }
+  .nav-links .nav-mobile-actions { border: none; margin-top: 0; padding-top: 0; }
   .nav-mobile-actions .btn { display: flex; width: 100%; justify-content: center; align-items: center; gap: 9px; padding: 15px 20px; font-size: 1rem; }
   .nav-links .btn-primary { color: #061316; }
   .nav-links .nav-mobile-langs { border-bottom: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }

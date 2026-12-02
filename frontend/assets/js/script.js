@@ -147,7 +147,7 @@ const TRANSLATIONS = {
         "Activities go through checks before being counted in the competitive ranking. The goal is to limit inconsistent results and preserve fairness between runners.",
       q4: "Will the beta be free?",
       a4:
-        "The terms of access to the beta will be communicated to people on the waitlist.",
+        "Yes, the beta will be free. Subscribe above to get news and more information about GeoRace.",
       q5: "Where can I follow GeoRace's development?",
       a5:
         'You can find the team and other interested people on <a href="https://discord.gg/a49RzWNFn9" target="_blank" rel="noopener noreferrer">our Discord server</a>, as well as on Instagram, TikTok and X.',
@@ -294,7 +294,7 @@ const TRANSLATIONS = {
         "Les activités sont soumises à des contrôles avant leur prise en compte dans le classement compétitif. L'objectif est de limiter les résultats incohérents et de préserver l'équité entre les coureurs.",
       q4: "La bêta sera-t-elle gratuite ?",
       a4:
-        "Les modalités d'accès à la bêta seront communiquées aux personnes inscrites à la liste d'attente.",
+        "Oui, la bêta sera gratuite. Tu peux t'inscrire ci-dessus pour recevoir des nouvelles et plus d'informations sur GeoRace.",
       q5: "Où suivre le développement de GeoRace ?",
       a5:
         `Tu peux retrouver l'équipe et les autres personnes intéressées sur <a href="https://discord.gg/a49RzWNFn9" target="_blank" rel="noopener noreferrer">notre serveur Discord</a>, ainsi que sur Instagram, TikTok et X.`,
@@ -316,7 +316,7 @@ const FORM_MESSAGES = {
     generic: "An error occurred. Try again in a moment.",
   },
   fr: {
-    success: "C'est noté !\nVous recevrez des nouvelles de GeoRace et des informations sur les futurs plans bêta.\nPensez à regarder dans vos spams si vous ne recevez pas l'email de bienvenue, marquez-le comme non indésirable pour ne pas le rater.",
+    success: "C'est noté !\nTu recevras des nouvelles de GeoRace et des informations sur les futurs plans bêta.\nPense à regarder dans tes spams si tu ne reçois pas l'email de bienvenue, marque-le comme non indésirable pour ne pas le rater.",
     invalid_email: "Cette adresse e-mail ne semble pas valide.",
     rate_limited: "Trop de tentatives. Réessaie dans quelques minutes.",
     generic: "Une erreur est survenue. Réessaie dans un instant.",

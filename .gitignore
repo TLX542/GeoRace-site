@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Local configuration and secrets (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Runtime data and subscriber exports
+data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+subscribers*.csv
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output and caches
+dist/
+build/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

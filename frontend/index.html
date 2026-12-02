@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0D10" />
+  <title>GeoRace — Racing, on your own schedule</title>
+  <meta name="description" content="Discover GeoRace: create routes, challenge your friends' ghosts and progress with every run. Join the beta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/georace-icon.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    // Pick the language as early as possible to avoid a flash of the wrong text.
+    (() => {
+      const supported = ["en", "fr", "tr"];
+      const stored = localStorage.getItem("georace-lang");
+      let lang = supported.includes(stored) ? stored : null;
+      if (!lang) {
+        const nav = (navigator.language || "en").toLowerCase().split("-")[0];
+        lang = supported.includes(nav) ? nav : "en";
+      }
+      document.documentElement.lang = lang;
+      localStorage.setItem("georace-lang", lang);
+    })();
+  </script>
+</head>
+<body>
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="GeoRace, home"><img class="logo-mark" src="assets/img/georace-icon.svg" alt="" width="40" height="40" /><span class="logo-text">Geo<span class="logo-accent">Race</span></span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="#how-it-works" data-i18n="nav.concept">How it works</a></li>
+        <li><a href="#beta" data-i18n="nav.beta">Beta</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li class="nav-mobile-actions">
+          <a href="https://discord.gg/a49RzWNFn9" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="nav.community">Community</a>
+          <a href="#beta" class="btn btn-primary" data-i18n="nav.join-beta">Join the beta</a>
+        </li>
+        <li class="nav-mobile-langs">
+          <button type="button" class="lang-btn" aria-expanded="false" id="mobile-lang-btn"><span id="mobile-lang-label">English</span> <span class="lang-arrow" aria-hidden="true">▾</span></button>
+          <ul class="lang-list" id="mobile-lang-list" hidden>
+            <li><button type="button" data-lang="en">English</button></li>
+            <li><button type="button" data-lang="fr">Français</button></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://discord.gg/a49RzWNFn9" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="nav.community">Community</a>
+        <a href="#beta" class="btn btn-primary" data-i18n="nav.join-beta">Join the beta</a>
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" class="lang-btn" aria-expanded="false" id="lang-btn"><span id="lang-label">English</span> <span class="lang-arrow" aria-hidden="true">▾</span></button>
+          <ul class="lang-list" id="lang-list" hidden>
+            <li><button type="button" data-lang="en">English</button></li>
+            <li><button type="button" data-lang="fr">Français</button></li>
+          </ul>
+        </div>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="eyebrow hero-badge" data-i18n="hero.eyebrow"><span class="status-dot"></span> Racing, without appointments</span>
+          <h1 class="hero-title" data-i18n-html="hero.title">The same route.<br /><span class="accent">Your own moment.</span></h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            With GeoRace, start a route, record your run and challenge another runner's ghost.
+            No need to be available at the same time: everyone runs when they want.
+          </p>
+          <div class="hero-cta">
+            <a href="#beta" class="btn btn-primary btn-large" data-i18n-html="hero.cta">Join the beta <span aria-hidden="true">↗</span></a>
+            <a href="#how-it-works" class="text-link" data-i18n-html="hero.learn">Learn about the concept <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-proof">
+            <span class="proof-line"></span>
+            <p data-i18n="hero.proof">Asynchronous challenges, progress built run after run.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Illustrative preview of a GeoRace duel">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="race-panel">
+            <div class="panel-topline">
+              <span class="panel-label" data-i18n="hero.panel.preview">DUEL PREVIEW</span>
+              <span class="live-indicator" data-i18n="hero.panel.validated">RACE VALIDATED</span>
+            </div>
+            <div class="route-preview">
+              <div class="route-copy">
+                <span class="muted-label" data-i18n="hero.route.label">ROUTE</span>
+                <strong data-i18n="hero.route.name">The morning run</strong>
+                <span class="route-distance" data-i18n-html="hero.route.distance">5.2 km <i></i> Loop</span>
+              </div>
+              <div class="route-art" aria-hidden="true">
+                <svg viewBox="0 0 250 150" role="img">
+                  <path class="route-shadow" d="M27 105 C35 42 78 31 104 68 S153 125 177 78 S211 30 226 48" />
+                  <path class="route-line" d="M27 105 C35 42 78 31 104 68 S153 125 177 78 S211 30 226 48" />
+                  <circle class="route-start" cx="27" cy="105" r="6" />
+                  <circle class="route-end" cx="226" cy="48" r="6" />
+                </svg>
+              </div>
+            </div>
+            <div class="race-divider"></div>
+            <div class="runner-row">
+              <div class="runner-avatar ghost-avatar">G</div>
+              <div class="runner-info"><strong data-i18n="hero.ghost.label">Creator's ghost</strong><span data-i18n="hero.ghost.sub">Reference time</span></div>
+              <strong class="runner-time" data-i18n="hero.ghost.time">24:18</strong>
+            </div>
+            <div class="runner-row runner-current">
+              <div class="runner-avatar you-avatar">T</div>
+              <div class="runner-info"><strong data-i18n="hero.yours.label">Your run</strong><span data-i18n="hero.yours.sub">Last attempt</span></div>
+              <strong class="runner-time" data-i18n="hero.yours.time">23:52</strong>
+            </div>
+            <div class="result-strip"><span data-i18n="hero.gap.label">Gap vs ghost</span><strong data-i18n="hero.gap.value">−00:26</strong></div>
+            <div class="panel-foot"><span class="foot-check">✓</span> <span data-i18n="hero.foot">Activity checked before ranking</span></div>
+          </div>
+          <div class="floating-note"><span class="floating-line"></span><span data-i18n="hero.floating">Your turn</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section-shell" id="features">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="features.kicker">The GeoRace experience</span>
+        <h2 class="section-title" data-i18n-html="features.title">Competition, <span class="accent">at your pace.</span></h2>
+        <p class="section-intro" data-i18n="features.intro">Everything you need to turn a familiar route into a new challenge.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-index" data-i18n="features.challenges.index">CHALLENGES</span>
+          <div class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8a7.5 7.5 0 0 0-7.5 7.5v10.9l2.6-2.2 2.4 2.2 2.5-2.2 2.5 2.2 2.4-2.2 2.6 2.2V10.3A7.5 7.5 0 0 0 12 2.8Z"/><circle cx="9.3" cy="10.2" r=".6"/><circle cx="14.7" cy="10.2" r=".6"/></svg></div>
+          <h3 class="feature-title" data-i18n="features.challenges.title">Asynchronous duels</h3>
+          <p class="feature-text" data-i18n="features.challenges.text">Challenge another runner's time whenever you like. No time slot to find, no start to synchronize.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index" data-i18n="features.reliability.index">RELIABILITY</span>
+          <div class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 4.5 5.7v5.6c0 4.6 3.1 8.3 7.5 9.9 4.4-1.6 7.5-5.3 7.5-9.9V5.7L12 2.8Z"/><path d="m8.7 12 2.3 2.3 4.4-4.6"/></svg></div>
+          <h3 class="feature-title" data-i18n="features.reliability.title">Verified races</h3>
+          <p class="feature-text" data-i18n="features.reliability.text">Activities go through checks before joining the competitive ranking, to preserve the fairness of challenges.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index" data-i18n="features.progression.index">PROGRESSION</span>
+          <div class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="12.5" width="5.5" height="8" rx="1"/><rect x="9.25" y="4" width="5.5" height="16.5" rx="1"/><rect x="15.5" y="9" width="5.5" height="11.5" rx="1"/></svg></div>
+          <h3 class="feature-title" data-i18n="features.progression.title">A ranking that evolves</h3>
+          <p class="feature-text" data-i18n="features.progression.text">Every result contributes to your ELO progression. Your performances take on meaning over the runs.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index" data-i18n="features.routes.index">ROUTES</span>
+          <div class="feature-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg></div>
+          <h3 class="feature-title" data-i18n="features.routes.title">Routes to share</h3>
+          <p class="feature-text" data-i18n="features.routes.text">Create your own routes and let others discover your itineraries. Others can come measure themselves against your ghost.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-shell">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="how.kicker">Simple as a run</span>
+          <h2 class="section-title" data-i18n-html="how.title">One route. <span class="accent">One challenge.</span> Your turn.</h2>
+          <p class="section-intro" data-i18n="how.intro">The principle is simple: you launch the challenge, you run at your own time, then you see where you stand.</p>
+        </div>
+        <div class="steps-container">
+          <article class="step">
+            <div class="step-visual"><span class="step-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 4.2 3.5 6.4v13.4L9 17.6l6 2.6 5.5-2.2V4.6L15 6.8 9 4.2Z"/><path d="M9 4.2v13.4M15 6.8v13.4"/></svg></span><span class="step-caption" data-i18n="how.steps.prepare.caption">PREPARE</span></div>
+            <div class="step-content">
+              <h3 class="step-title" data-i18n="how.steps.prepare.title">Choose your route</h3>
+              <p class="step-text" data-i18n="how.steps.prepare.text">Create a trace or select a route shared by another member of the community.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="step-visual"><span class="step-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5 15.2 10.3M10 2.8h4M12 2.8v3.7"/></svg></span><span class="step-caption" data-i18n="how.steps.go.caption">GO FOR IT</span></div>
+            <div class="step-content">
+              <h3 class="step-title" data-i18n="how.steps.go.title">Run against the ghost</h3>
+              <p class="step-text" data-i18n="how.steps.go.text">Follow the route and try to beat the reference time, at your own pace.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="step-visual"><span class="step-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="step-caption" data-i18n="how.steps.progress.caption">PROGRESS</span></div>
+            <div class="step-content">
+              <h3 class="step-title" data-i18n="how.steps.progress.title">Compare your results</h3>
+              <p class="step-text" data-i18n="how.steps.progress.text">Once your run is verified, discover your result and evolve your ranking.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="beta" id="beta">
+      <div class="beta-container">
+        <div class="beta-content">
+          <span class="section-kicker" data-i18n="beta.kicker">Beta access</span>
+          <h2 class="beta-title" data-i18n-html="beta.title">Help us race <span class="accent">differently.</span></h2>
+          <p class="beta-text" data-i18n="beta.text">GeoRace is getting ready to welcome its first testers. Sign up to follow the opening and discover the app as soon as access is available.</p>
+          <form class="beta-form" id="beta-form">
+            <div class="form-group">
+              <label for="email" data-i18n="form.label_email">Your email address</label>
+              <input type="email" id="email" name="email" placeholder="firstname@example.com" data-i18n-placeholder="form.placeholder_email" autocomplete="email" required />
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="website" data-i18n="form.hp_label">Do not fill this field</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-large" id="beta-submit" data-i18n-html="form.submit">Sign up for the beta <span aria-hidden="true">→</span></button>
+            <p class="form-note" data-i18n-html="form.note"></p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="beta-note" data-i18n="beta.note">You'll receive information about access and next steps.</p>
+        </div>
+        <aside class="beta-visual">
+          <div class="community-card">
+            <div class="community-card-top"><span class="community-label" data-i18n="beta.community.label">GEORACE COMMUNITY</span><span class="community-status" data-i18n="beta.community.status"><i></i> UNDER CONSTRUCTION</span></div>
+            <div class="community-headline" data-i18n="beta.community.headline">The first kilometers are run together.</div>
+            <p data-i18n="beta.community.text">Connect with the team, share your feedback and take part in discussions around the beta.</p>
+            <div class="community-divider"></div>
+            <div class="community-bottom">
+              <div class="member-stack" aria-hidden="true"><span>G</span><span>R</span><span>+</span></div>
+              <span data-i18n="beta.community.find">Find us on Discord</span>
+            </div>
+            <a class="btn btn-outline community-link" href="https://discord.gg/a49RzWNFn9" target="_blank" rel="noopener noreferrer" data-i18n-html="beta.community.link">Join the Discord <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="faq section-shell" id="faq">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="faq.kicker">Frequently asked questions</span>
+        <h2 class="section-title" data-i18n="faq.title">Before taking off.</h2>
+        <p class="section-intro" data-i18n="faq.intro">Answers to the first questions about GeoRace and how it works.</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" data-i18n="faq.q1">What exactly is GeoRace?<span class="faq-toggle" aria-hidden="true">+</span></button>
+          <div class="faq-answer" hidden data-i18n="faq.a1">GeoRace is an asynchronous running challenge app. You create or choose a route, then try to beat the time recorded by another runner, without having to run at the same time as them.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" data-i18n="faq.q2">What's a ghost?<span class="faq-toggle" aria-hidden="true">+</span></button>
+          <div class="faq-answer" hidden data-i18n="faq.a2">A ghost is a recorded run used as a reference. You can try to beat its time when you run the same route.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" data-i18n="faq.q3">How are runs verified?<span class="faq-toggle" aria-hidden="true">+</span></button>
+          <div class="faq-answer" hidden data-i18n="faq.a3">Activities go through checks before being counted in the competitive ranking. The goal is to limit inconsistent results and preserve fairness between runners.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" data-i18n="faq.q4">Will the beta be free?<span class="faq-toggle" aria-hidden="true">+</span></button>
+          <div class="faq-answer" hidden data-i18n="faq.a4">The terms of access to the beta will be communicated to people on the waitlist.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" data-i18n="faq.q5">Where can I follow GeoRace's development?<span class="faq-toggle" aria-hidden="true">+</span></button>
+          <div class="faq-answer" hidden data-i18n-html="faq.a5">You can find the team and other interested people on <a href="https://discord.gg/a49RzWNFn9" target="_blank" rel="noopener noreferrer">our Discord server</a>, as well as on Instagram, TikTok and X.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo"><img class="logo-mark" src="assets/img/georace-icon.svg" alt="" width="40" height="40" /><span class="logo-text">Geo<span class="logo-accent">Race</span></span></a>
+        <p class="footer-tagline" data-i18n="footer.tagline">Asynchronous running challenges. At your pace, on your routes.</p>
+      </div>
+      <div class="footer-link-group">
+        <h4 class="footer-heading" data-i18n="footer.explore">Explore</h4>
+        <ul>
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#how-it-works" data-i18n="nav.concept">How it works</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-link-group">
+        <h4 class="footer-heading" data-i18n="footer.community">Community</h4>
+        <ul>
+          <li><a href="https://discord.gg/a49RzWNFn9" target="_blank" rel="noopener noreferrer" data-i18n="nav.community">Discord</a></li>
+          <li><a href="https://www.instagram.com/georace.app/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@georace.app" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          <li><a href="https://x.com/GeoRaceApp" target="_blank" rel="noopener noreferrer">X</a></li>
+        </ul>
+      </div>
+      <div class="footer-legal"><span>© 2026 GeoRace</span><span data-i18n="footer.made">Made for those who like to surpass themselves.</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

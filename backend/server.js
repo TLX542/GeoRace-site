@@ -6,7 +6,6 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { addSubscriber, listSubscribers, toCsv } from "./db.js";
-import nodemailer from "nodemailer";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -14,20 +13,14 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || ""; // only needed if the page is hosted on another domain
 
 // ---- Outgoing mail: welcome email sent to new subscribers ----
+// Sends via Google Apps Script webhook over HTTPS (no SMTP port needed).
 const FROM_EMAIL = process.env.FROM_EMAIL || "georaceeip@gmail.com";
 const FROM_NAME = process.env.FROM_NAME || "GeoRace";
 const DISCORD_LINK = "https://discord.gg/J5MkJ6cCFZ";
+const WELCOME_WEBHOOK_URL = process.env.WELCOME_WEBHOOK_URL || "";
 
-let transporter;
-if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-  transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === "true",
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-  });
-} else {
-  console.warn("Welcome emails are disabled: set SMTP_HOST, SMTP_USER and SMTP_PASS to enable them.");
+if (!WELCOME_WEBHOOK_URL) {
+  console.warn("Welcome emails are disabled: set WELCOME_WEBHOOK_URL to enable them.");
 }
 
 const WELCOME_SUBJECT = {
@@ -90,18 +83,21 @@ function welcomeHtml(email, lang) {
 `;
 }
 
-/** Sends the welcome email to a brand-new subscriber. Never throws. */
+/** Sends the welcome email to a brand-new subscriber via webhook. Never throws. */
 export async function sendWelcomeEmail(email, acceptLanguage = "") {
-  if (!transporter) return;
+  if (!WELCOME_WEBHOOK_URL) return;
   const first = (acceptLanguage || "").split(",")[0].split(";")[0].split("-")[0].trim().toLowerCase();
   const lang = first === "fr" ? "fr" : "en";
   try {
-    await transporter.sendMail({
-      from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
-      to: email,
-      subject: WELCOME_SUBJECT[lang],
-      text: welcomeText(email, lang),
-      html: welcomeHtml(email, lang),
+    await fetch(WELCOME_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: email,
+        subject: WELCOME_SUBJECT[lang],
+        text: welcomeText(email, lang),
+        html: welcomeHtml(email, lang),
+      }),
     });
   } catch (err) {
     console.error(`welcome email to ${email} failed:`, err.message);

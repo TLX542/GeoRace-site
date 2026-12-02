@@ -252,6 +252,7 @@ ul { list-style: none; }
   .nav-links .nav-mobile-actions { border-bottom: none; }
   .nav-mobile-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
   .nav-links .nav-mobile-actions { border: none; margin-top: 0; padding-top: 0; }
+.no-border-bottom { border-bottom: none; }
   .nav-mobile-actions .btn { display: flex; width: 100%; justify-content: center; align-items: center; gap: 9px; padding: 15px 20px; font-size: 1rem; }
   .nav-links .btn-primary { color: #061316; }
   .nav-links .nav-mobile-langs { border-bottom: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }

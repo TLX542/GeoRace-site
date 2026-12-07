@@ -507,7 +507,7 @@ betaForm.addEventListener("submit", async (e) => {
     const response = await fetch(SUBSCRIBE_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, website: honeypot ? honeypot.value : "" }),
+      body: JSON.stringify({ email, website: honeypot ? honeypot.value : "", lang: currentLang }),
     });
 
     let data = {};

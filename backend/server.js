@@ -83,11 +83,18 @@ function welcomeHtml(email, lang) {
 `;
 }
 
-/** Sends the welcome email to a brand-new subscriber via webhook. Never throws. */
-export async function sendWelcomeEmail(email, acceptLanguage = "") {
+/** Sends the welcome email to a brand-new subscriber via webhook. Never throws.
+ *  explicitLang (e.g. from the site language chosen by the user) takes precedence;
+ *  falls back to accept-language header detection, then English. */
+export async function sendWelcomeEmail(email, explicitLang = "", acceptLanguage = "") {
   if (!WELCOME_WEBHOOK_URL) return;
-  const first = (acceptLanguage || "").split(",")[0].split(";")[0].split("-")[0].trim().toLowerCase();
-  const lang = first === "fr" ? "fr" : "en";
+  let lang;
+  if (explicitLang && (explicitLang === "en" || explicitLang === "fr")) {
+    lang = explicitLang;
+  } else {
+    const first = (acceptLanguage || "").split(",")[0].split(";")[0].split("-")[0].trim().toLowerCase();
+    lang = first === "fr" ? "fr" : "en";
+  }
   try {
     await fetch(WELCOME_WEBHOOK_URL, {
       method: "POST",
@@ -165,7 +172,8 @@ app.post("/api/subscribe", cors, subscribeLimiter, express.json({ limit: "2kb" }
     const isNew = addSubscriber(email);
     // Same answer whether the address is new or already registered, so nobody can probe who signed up.
     if (isNew) {
-      sendWelcomeEmail(email, req.headers["accept-language"] || "").catch((err) => {
+      const lang = typeof body.lang === "string" ? body.lang : "";
+      sendWelcomeEmail(email, lang, req.headers["accept-language"] || "").catch((err) => {
         console.error("welcome email dispatch failed:", err.message);
       });
     }
